@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Do You Love Me? 💕</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  text-align:center;
+}
+h1{color:white;}
+button{
+  position:absolute;
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+#yes{background:#4CAF50;color:white;}
+#no{background:#f44336;color:white;}
+#message{
+  position:absolute;
+  bottom:20%;
+  color:white;
+  font-size:20px;
+  width:80%;
+}
+.emoji{
+  position:absolute;
+  font-size:40px;
+  animation:pop 0.6s ease;
+}
+@keyframes pop{
+  0%{transform:scale(0);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+<body>
+
+<h1>Do You Love Me? 💕</h1>
+
+<button id="yes">YES 💚</button>
+<button id="no">NO ❤️</button>
+<div id="message"></div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const message = document.getElementById("message");
+
+let yesCount = 0;
+let noCount = 0;
+
+function moveButton(btn){
+  btn.style.top = Math.random() * 80 + "%";
+  btn.style.left = Math.random() * 80 + "%";
+}
+
+function showEmoji(emoji,x,y){
+  const e = document.createElement("div");
+  e.className="emoji";
+  e.innerHTML=emoji;
+  e.style.left=x+"px";
+  e.style.top=y+"px";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),1000);
+}
+
+yesBtn.addEventListener("click",(e)=>{
+  yesCount++;
+  moveButton(yesBtn);
+  showEmoji("🐟💋",e.clientX,e.clientY);
+
+  if(yesCount===1){
+    message.innerText="You have to love more 😘";
+  }
+  else if(yesCount===2){
+    showEmoji("🐴💋",e.clientX,e.clientY);
+    message.innerText="Still not enough love 😜";
+  }
+  else{
+    showEmoji("🐢❤️",e.clientX,e.clientY);
+    message.innerText="I love you moreeeeeeee 🥰";
+    yesCount=0;
+  }
+});
+
+noBtn.addEventListener("click",()=>{
+  noCount++;
+  moveButton(noBtn);
+
+  if(noCount===1){
+    message.innerText="Love is not an option, it's mandatory ❤️";
+  }
+  else if(noCount===2){
+    message.innerText="\"I don't want someone who sees the good in me. I want someone who sees the bad and still thinks I'm worth the chase.\"";
+  }
+  else{
+    message.innerText="\"Love is being stupid together.\" — Paul Valéry ❤️";
+    noCount=0;
+  }
+});
+</script>
+
+</body>
+</html>
